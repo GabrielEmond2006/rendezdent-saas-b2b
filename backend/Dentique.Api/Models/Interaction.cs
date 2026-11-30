@@ -11,7 +11,7 @@ public User? User { get; set; }
 public string Type { get; set; } = "Call";
 public string Notes { get; set; } = string.Empty;
 public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
+public int ExternalId { get; set; }
 
 
 }

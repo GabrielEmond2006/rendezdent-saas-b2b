@@ -11,7 +11,8 @@ public string? Phone { get; set; }
 public string? CompanyName { get; set; }
 public string Status { get; set; } = "Prospect"; //"Prospect", "Active", "Churned"
 public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-public List<Interaction> Interactions { get; set; } = new();             
+public List<Interaction> Interactions { get; set; } = new();
+public int ExternalId { get; set; }
        
 }
 
