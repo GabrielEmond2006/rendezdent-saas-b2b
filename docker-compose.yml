@@ -5,7 +5,7 @@ services:
     restart: always
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password123
+      POSTGRES_PASSWORD: Kiki7878$%++:;
       POSTGRES_DB: rendezdent_db
     ports:
       - "5432:5432"
