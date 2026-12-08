@@ -426,5 +426,5 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
-appsettings.Development.json
+appsettings.json
 docker-compose.yml
