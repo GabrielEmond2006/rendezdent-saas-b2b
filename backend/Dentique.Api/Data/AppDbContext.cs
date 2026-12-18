@@ -13,5 +13,4 @@ public class AppDbContext : DbContext
     public DbSet<Organization> OrganizationTable { get; set; }
     public DbSet<User> UserTable { get; set; }
 
-
 }
