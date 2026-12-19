@@ -1,8 +1,6 @@
 using RendezDent.Api.Data;
 using Microsoft.EntityFrameworkCore;
-using RendezDent.Models;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Options;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
