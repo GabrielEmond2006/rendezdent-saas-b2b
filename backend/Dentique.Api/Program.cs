@@ -1,6 +1,6 @@
 using RendezDent.Api.Data;
 using Microsoft.EntityFrameworkCore;
-
+using RendezDent.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +12,8 @@ builder.Services.AddDbContext<AppDbContext>(Options => Options.UseNpgsql(builder
 
 var app = builder.Build();
 
+
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -20,7 +22,17 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.MapPost("/rendezdentclient", (Client client, AppDbContext appDbContext) =>
+{
+appDbContext.ClientTable.Add(client);
+appDbContext.SaveChanges();
+return client; 
+
+});
+
 app.Run();
+
+
 
 
 

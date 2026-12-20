@@ -1,11 +1,21 @@
 @ClientPulse.Api_HostAddress = http://localhost:5219
 
-GET {{ClientPulse.Api_HostAddress}}/openapi/v1.json
+GET {{ClientPulse.Api_HostAddress}}/rendezdentclient/
 Accept: application/json
 
 ###
+POST {{ClientPulse.Api_HostAddress}}/rendezdentclient/
+Content-Type: application/json
 
-GET {{ClientPulse.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+{
+"organizationId": 1,
+"name": "Test",
+"email": "test@test.com",
+"phone": "418-555-1234",
+"companyName": "Clinique Test"
+}
+
 
 ###
+DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/
+Accept: application/json
