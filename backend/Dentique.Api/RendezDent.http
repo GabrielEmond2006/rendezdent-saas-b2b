@@ -17,5 +17,5 @@ Content-Type: application/json
 
 
 ###
-DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/
+DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/2
 Accept: application/json

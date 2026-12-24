@@ -30,6 +30,22 @@ return client;
 
 });
 
+app.MapGet("/rendezdentclient", (AppDbContext appDbContext) =>
+{   
+return appDbContext.ClientTable.ToListAsync(); 
+
+});
+
+app.MapDelete("/rendezdentclient/{clientId:int}", async (AppDbContext appDbContext, int clientId) =>
+{
+var client = await appDbContext.ClientTable.FindAsync(clientId);
+
+appDbContext.ClientTable.Remove(client); 
+await appDbContext.SaveChangesAsync();
+return client;    
+
+});
+
 app.Run();
 
 
