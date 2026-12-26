@@ -51,6 +51,13 @@ app.MapPost("/rendezdentclient/import", async (IFormFile file, AppDbContext appD
 using var reader = new StreamReader(file.OpenReadStream());
 var lines = new List<string>();  
 var firstLine = await reader.ReadLineAsync();
+var separator = (firstLine??"").Contains(';')?';':',';
+var headers = (firstLine??"").Split(separator);
+var emailIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("email") || h.Trim().ToLower().Contains("courriel"));
+var phoneIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("phone") || h.Trim().ToLower().Contains("téléphone") || h.Trim().ToLower().Contains("telephone") || h.Trim().ToLower().Contains("cellulaire") || h.Trim().ToLower().Contains("mobile") || h.Trim().ToLower().Equals("cell"));
+var firstNameIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("first") || h.Trim().ToLower().Contains("prenom") || h.Trim().ToLower().Contains("prénom"));
+var lastNameIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Equals("nom") || h.Trim().ToLower().Equals("name") || h.Trim().ToLower().Contains("last") || h.Trim().ToLower().Contains("famille"));
+
 string? line;
 
 while((line=await reader.ReadLineAsync())!= null)
@@ -63,8 +70,15 @@ lines.Add(line);
 var importedCount = 0;  
 foreach (var clientLine in lines)
 {
-var columns = clientLine.Split(';');
-var email = columns[3].Trim();
+var columns = clientLine.Split(separator);
+var email = columns[emailIndex].Trim();
+var phone = columns[phoneIndex].Trim();
+if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phone))
+{
+continue;             
+
+
+} 
 var alreadyExists = await appDbContext.ClientTable.AnyAsync(c => (c.OrganizationId==1) && (c.Email==email));
 if (alreadyExists)
 {
@@ -72,14 +86,14 @@ continue;
 
 
 }
-var client = new Client{OrganizationId=1, Name=columns[0].Trim()+" "+columns[1].Trim(), Phone=columns[2].Trim(), Email=email};
+var client = new Client{OrganizationId=1, Name=columns[firstNameIndex].Trim()+" "+columns[lastNameIndex].Trim(), Phone=phone, Email=email};
 
 appDbContext.ClientTable.Add(client);
 importedCount+=1;
     
 
 }
-await appDbContext.SaveChangesAsync(); 
+await appDbContext.SaveChangesAsync();
 return importedCount;
 
 });

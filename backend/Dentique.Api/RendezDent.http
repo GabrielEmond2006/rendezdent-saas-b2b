@@ -28,8 +28,11 @@ Content-Type: multipart/form-data; boundary=----RendezDentBoundary
 ------RendezDentBoundary
 Content-Disposition: form-data; name="file"; filename="clients.csv"
 
-Name; LastName; PhoneNumber; Email;
-John; Doe; 418-567-9234; johndoe@gmail.com;
+Nom; Prénom; Téléphone; Courriel;
+Côté; Marie; 418-555-0103;
+Bergeron; Jean; ; jean.bergeron@example.com
+Simard; Anne; ; 
+Lachance; Sophie; 418-555-0105; sophie.lachance@example.com
 
 ------RendezDentBoundary--
 
