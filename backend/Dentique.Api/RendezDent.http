@@ -19,3 +19,19 @@ Content-Type: application/json
 ###
 DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/2
 Accept: application/json
+
+### import clients
+
+POST {{ClientPulse.Api_HostAddress}}/rendezdentclient/import
+Content-Type: multipart/form-data; boundary=----RendezDentBoundary
+
+------RendezDentBoundary
+Content-Disposition: form-data; name="file"; filename="clients.csv"
+
+Name; LastName; PhoneNumber; Email;
+John; Doe; 418-567-9234; johndoe@gmail.com;
+
+------RendezDentBoundary--
+
+
+
