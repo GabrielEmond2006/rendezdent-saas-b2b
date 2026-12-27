@@ -17,7 +17,7 @@ Content-Type: application/json
 
 
 ###
-DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/2
+DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/17
 Accept: application/json
 
 ### import clients
@@ -28,11 +28,9 @@ Content-Type: multipart/form-data; boundary=----RendezDentBoundary
 ------RendezDentBoundary
 Content-Disposition: form-data; name="file"; filename="clients.csv"
 
-Nom; Prénom; Téléphone; Courriel;
-Côté; Marie; 418-555-0103;
-Bergeron; Jean; ; jean.bergeron@example.com
-Simard; Anne; ; 
-Lachance; Sophie; 418-555-0105; sophie.lachance@example.com
+Nom; Prénom; Téléphone; Courriel
+Nadeau; Karim; 418-555-0108;
+Fortin; Mia; 418-555-0109;
 
 ------RendezDentBoundary--
 

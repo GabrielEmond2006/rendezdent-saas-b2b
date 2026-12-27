@@ -57,9 +57,12 @@ var emailIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("emai
 var phoneIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("phone") || h.Trim().ToLower().Contains("téléphone") || h.Trim().ToLower().Contains("telephone") || h.Trim().ToLower().Contains("cellulaire") || h.Trim().ToLower().Contains("mobile") || h.Trim().ToLower().Equals("cell"));
 var firstNameIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("first") || h.Trim().ToLower().Contains("prenom") || h.Trim().ToLower().Contains("prénom"));
 var lastNameIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Equals("nom") || h.Trim().ToLower().Equals("name") || h.Trim().ToLower().Contains("last") || h.Trim().ToLower().Contains("famille"));
-
 string? line;
+if ((emailIndex==-1 && phoneIndex==-1) || firstNameIndex==-1 || lastNameIndex==-1)
+{
+return 0;         
 
+}
 while((line=await reader.ReadLineAsync())!= null)
 {
 lines.Add(line);        
@@ -71,8 +74,24 @@ var importedCount = 0;
 foreach (var clientLine in lines)
 {
 var columns = clientLine.Split(separator);
-var email = columns[emailIndex].Trim();
-var phone = columns[phoneIndex].Trim();
+if (columns.Length < headers.Length)
+{
+continue;             
+
+
+}
+var email = ""; 
+if (emailIndex!=-1)
+{
+email = columns[emailIndex].Trim(); 
+
+}
+var phone = "";
+if (phoneIndex!=-1)
+{
+phone = columns[phoneIndex].Trim();             
+
+}
 if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phone))
 {
 continue;             
@@ -80,7 +99,7 @@ continue;
 
 } 
 var alreadyExists = await appDbContext.ClientTable.AnyAsync(c => (c.OrganizationId==1) && (c.Email==email));
-if (alreadyExists)
+if (email!="" && alreadyExists)
 {
 continue;            
 
