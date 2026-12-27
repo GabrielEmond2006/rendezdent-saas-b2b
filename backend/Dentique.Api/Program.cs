@@ -116,6 +116,15 @@ await appDbContext.SaveChangesAsync();
 return importedCount;
 
 });
+app.MapPost("/rendezdentinteraction", (Interaction interaction, AppDbContext appDbContext) =>
+{
+appDbContext.InteractionTable.Add(interaction);
+appDbContext.SaveChanges();
+return interaction; 
+
+}); 
+
+
 app.Run();
 
 

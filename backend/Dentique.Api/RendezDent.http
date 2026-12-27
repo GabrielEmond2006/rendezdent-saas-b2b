@@ -1,23 +1,23 @@
 @ClientPulse.Api_HostAddress = http://localhost:5219
-
+### get clients
 GET {{ClientPulse.Api_HostAddress}}/rendezdentclient/
 Accept: application/json
 
-###
+### post client
 POST {{ClientPulse.Api_HostAddress}}/rendezdentclient/
 Content-Type: application/json
 
 {
 "organizationId": 1,
-"name": "Test",
+"name": "Ginette Bertrand",
 "email": "test@test.com",
 "phone": "418-555-1234",
 "companyName": "Clinique Test"
 }
 
 
-###
-DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/17
+### delete client
+DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/16
 Accept: application/json
 
 ### import clients
@@ -34,5 +34,18 @@ Fortin; Mia; 418-555-0109;
 
 ------RendezDentBoundary--
 
+### post interaction
+
+POST {{ClientPulse.Api_HostAddress}}/rendezdentinteraction
+Content-Type: application/json
+
+{
+"ClientId": 18,
+"Type": "Replacement of crown",
+"Notes": "Remplacement de couronne en titane",
+"EndTime": "2026-12-28T15:00:00Z",
+"StartTime": "2026-12-28T14:00:00Z"
+
+}
 
 
