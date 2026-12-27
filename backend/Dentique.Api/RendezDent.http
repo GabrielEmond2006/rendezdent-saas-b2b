@@ -41,11 +41,22 @@ Content-Type: application/json
 
 {
 "ClientId": 18,
-"Type": "Replacement of crown",
-"Notes": "Remplacement de couronne en titane",
-"EndTime": "2026-12-28T15:00:00Z",
-"StartTime": "2026-12-28T14:00:00Z"
+"Type": "Nettoyage",
+"Notes": "lol",
+"EndTime": "2026-12-29T15:00:00Z",
+"StartTime": "2026-12-29T14:00:00Z"
 
 }
+
+### get interaction
+
+GET {{ClientPulse.Api_HostAddress}}/rendezdentinteraction
+Accept: application/json
+
+### delete interaction
+
+DELETE {{ClientPulse.Api_HostAddress}}/rendezdentinteraction/3
+Accept: application/json
+
 
 

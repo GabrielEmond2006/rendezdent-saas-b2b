@@ -22,6 +22,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+                            //clients endpoints
+
 app.MapPost("/rendezdentclient", (Client client, AppDbContext appDbContext) =>
 {
 appDbContext.ClientTable.Add(client);
@@ -116,6 +118,10 @@ await appDbContext.SaveChangesAsync();
 return importedCount;
 
 });
+
+                                
+                                //interactions endpoints
+
 app.MapPost("/rendezdentinteraction", (Interaction interaction, AppDbContext appDbContext) =>
 {
 appDbContext.InteractionTable.Add(interaction);
@@ -123,6 +129,29 @@ appDbContext.SaveChanges();
 return interaction; 
 
 }); 
+
+app.MapGet("/rendezdentinteraction", (AppDbContext appDbContext) =>
+{   
+return appDbContext.InteractionTable.ToListAsync(); 
+
+});
+
+app.MapDelete("/rendezdentinteraction/{interactionId:int}", async (AppDbContext appDbContext, int interactionId) =>
+{
+var interaction = await appDbContext.InteractionTable.FindAsync(interactionId);
+
+if (interaction == null)
+{
+return Results.NotFound();         
+
+}
+
+appDbContext.InteractionTable.Remove(interaction); 
+await appDbContext.SaveChangesAsync();
+
+return Results.Ok(interaction);    
+
+});
 
 
 app.Run();
