@@ -1,6 +1,7 @@
 using RendezDent.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using RendezDent.Models;
+using Microsoft.EntityFrameworkCore.Migrations.Operations.Builders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,9 +43,15 @@ app.MapDelete("/rendezdentclient/{clientId:int}", async (AppDbContext appDbConte
 {
 var client = await appDbContext.ClientTable.FindAsync(clientId);
 
+if (client == null)
+{
+return Results.NotFound();         
+
+}
+
 appDbContext.ClientTable.Remove(client); 
 await appDbContext.SaveChangesAsync();
-return client;    
+return Results.Ok(client);    
 
 });
 
@@ -53,7 +60,16 @@ app.MapPost("/rendezdentclient/import", async (IFormFile file, AppDbContext appD
 using var reader = new StreamReader(file.OpenReadStream());
 var lines = new List<string>();  
 var firstLine = await reader.ReadLineAsync();
-var separator = (firstLine??"").Contains(';')?';':',';
+char separator = (firstLine??"").Contains('\t')?'\t':',';
+if (separator==',')
+{
+if ((firstLine??"").Contains(';'))
+{
+separator = ';';            
+
+}
+
+}
 var headers = (firstLine??"").Split(separator);
 var emailIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("email") || h.Trim().ToLower().Contains("courriel"));
 var phoneIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("phone") || h.Trim().ToLower().Contains("téléphone") || h.Trim().ToLower().Contains("telephone") || h.Trim().ToLower().Contains("cellulaire") || h.Trim().ToLower().Contains("mobile") || h.Trim().ToLower().Equals("cell"));
@@ -153,6 +169,130 @@ return Results.Ok(interaction);
 
 });
 
+app.MapPost("/rendezdentinteraction/import", async (IFormFile file, AppDbContext appDbContext) =>
+{
+using var reader = new StreamReader(file.OpenReadStream());
+var lines = new List<string>();  
+var firstLine = await reader.ReadLineAsync();
+var separator = (firstLine??"").Contains(';')?';':',';
+var headers = (firstLine??"").Split(separator);
+var emailIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("email") || h.Trim().ToLower().Contains("courriel"));
+var phoneIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("phone") || h.Trim().ToLower().Contains("téléphone") || h.Trim().ToLower().Contains("telephone") || h.Trim().ToLower().Contains("cellulaire") || h.Trim().ToLower().Contains("mobile") || h.Trim().ToLower().Equals("cell"));
+var startIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("début") || h.Trim().ToLower().Contains("debut") || h.Trim().ToLower().Contains("start") || h.Trim().ToLower().Contains("begin"));
+var endIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("fin") || h.Trim().ToLower().Contains("end"));
+var typeIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("type") || h.Trim().ToLower().Contains("soin") || h.Trim().ToLower().Contains("traitement") || h.Trim().ToLower().Contains("service")|| h.Trim().ToLower().Contains("procedure") || h.Trim().ToLower().Contains("reason"));
+var notesIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("notes") || h.Trim().ToLower().Contains("note") || h.Trim().ToLower().Contains("commentaire") || h.Trim().ToLower().Contains("commentaires") || h.Trim().ToLower().Contains("comment") || h.Trim().ToLower().Contains("comments") || h.Trim().ToLower().Contains("remarque") || h.Trim().ToLower().Contains("remarques") || h.Trim().ToLower().Contains("description"));
+string? line;
+if ((emailIndex==-1 && phoneIndex==-1) || startIndex==-1 || endIndex==-1)
+{
+return 0;         
+
+}
+
+while((line=await reader.ReadLineAsync())!= null)
+{
+lines.Add(line);        
+
+
+}
+
+var importedCount = 0;  
+foreach (var interactionLine in lines)
+{
+var columns = interactionLine.Split(separator);
+if (columns.Length < headers.Length)
+{
+continue;             
+
+
+}
+var email = ""; 
+if (emailIndex!=-1)
+{
+email = columns[emailIndex].Trim(); 
+
+}
+var phone = "";
+if (phoneIndex!=-1)
+{
+phone = columns[phoneIndex].Trim();             
+
+}
+if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phone))
+{
+continue;             
+
+
+} 
+var notes = "";
+if (notesIndex!=-1)
+{
+notes = columns[notesIndex].Trim();             
+
+} 
+var type = "Call";
+if (typeIndex!=-1)
+{
+type = columns[typeIndex].Trim();            
+
+}
+
+Client? client = null; 
+if (email!="")
+{
+List<Client> ClientListSameEmail = await appDbContext.ClientTable.Where(c => (c.Email==email) && (c.OrganizationId==1)).ToListAsync();            
+if (ClientListSameEmail.Count==1)
+{
+client = ClientListSameEmail[0];                 
+
+}
+else
+{
+continue;                
+
+}
+}
+if (client==null && phone!="")
+{
+List<Client> ClientListSamePhone = await appDbContext.ClientTable.Where(c => (c.Phone==phone) && (c.OrganizationId==1)).ToListAsync();            
+if (ClientListSamePhone.Count==1)
+{
+client = ClientListSamePhone[0];                 
+
+}
+else
+{
+continue;                
+
+}
+
+}
+if (client==null)
+{
+continue;
+
+
+}
+var StartResponse = DateTime.TryParse(columns[startIndex].Trim(), out var startTime);
+var EndResponse = DateTime.TryParse(columns[endIndex].Trim(), out var endTime);
+var startTimeUniversal = startTime.ToUniversalTime();
+var endTimeUniversal = endTime.ToUniversalTime();  
+if (StartResponse==false || EndResponse==false)
+{
+continue;             
+
+} 
+var interaction = new Interaction{ClientId=client.Id, Type=type, Notes=notes, StartTime=startTimeUniversal, EndTime=endTimeUniversal};
+
+appDbContext.InteractionTable.Add(interaction);
+importedCount+=1;
+    
+
+}
+await appDbContext.SaveChangesAsync();
+return importedCount;
+
+});
 
 app.Run();
 

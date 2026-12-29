@@ -17,7 +17,7 @@ Content-Type: application/json
 
 
 ### delete client
-DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/16
+DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/99
 Accept: application/json
 
 ### import clients
@@ -28,9 +28,9 @@ Content-Type: multipart/form-data; boundary=----RendezDentBoundary
 ------RendezDentBoundary
 Content-Disposition: form-data; name="file"; filename="clients.csv"
 
-Nom; Prénom; Téléphone; Courriel
-Nadeau; Karim; 418-555-0108;
-Fortin; Mia; 418-555-0109;
+Prénom	Nom	Courriel	Téléphone
+Diane	Simard	diane.simard@example.com	418-555-0301
+Marc	Lachance	marc.lachance@example.com	418-555-0302
 
 ------RendezDentBoundary--
 
@@ -57,6 +57,20 @@ Accept: application/json
 
 DELETE {{ClientPulse.Api_HostAddress}}/rendezdentinteraction/3
 Accept: application/json
+
+### import interaction 
+
+POST {{ClientPulse.Api_HostAddress}}/rendezdentinteraction/import
+Content-Type: multipart/form-data; boundary=----RendezDentBoundary
+
+------RendezDentBoundary
+Content-Disposition: form-data; name="file"; filename="interactions.csv"
+
+Notes;Fin;Type;Courriel;Début;Téléphone
+Colonnes melangees Ginette Id 18;2027-01-16T15:00:00Z;Crown;test@test.com;2027-01-16T14:00:00Z;
+
+
+------RendezDentBoundary--
 
 
 
