@@ -174,7 +174,17 @@ app.MapPost("/rendezdentinteraction/import", async (IFormFile file, AppDbContext
 using var reader = new StreamReader(file.OpenReadStream());
 var lines = new List<string>();  
 var firstLine = await reader.ReadLineAsync();
-var separator = (firstLine??"").Contains(';')?';':',';
+char separator = (firstLine??"").Contains('\t')?'\t':',';
+if (separator==',')
+{
+if ((firstLine??"").Contains(';'))
+{
+separator = ';';            
+
+}
+
+}
+
 var headers = (firstLine??"").Split(separator);
 var emailIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("email") || h.Trim().ToLower().Contains("courriel"));
 var phoneIndex = Array.FindIndex(headers, h => h.Trim().ToLower().Contains("phone") || h.Trim().ToLower().Contains("téléphone") || h.Trim().ToLower().Contains("telephone") || h.Trim().ToLower().Contains("cellulaire") || h.Trim().ToLower().Contains("mobile") || h.Trim().ToLower().Equals("cell"));
