@@ -323,6 +323,27 @@ return importedCount;
 
 });
 
+app.MapPut("/rendezdentinteraction/{interactionId:int}", async (AppDbContext appDbContext, int interactionId, Interaction modifiedInteraction) =>
+{
+Interaction? interaction = await appDbContext.InteractionTable.FindAsync(interactionId);
+if (interaction==null)
+{
+ return Results.NotFound();        
+
+
+}
+interaction.Type=modifiedInteraction.Type; 
+interaction.StartTime=modifiedInteraction.StartTime; 
+interaction.EndTime=modifiedInteraction.EndTime; 
+interaction.Status=modifiedInteraction.Status; 
+interaction.Notes=modifiedInteraction.Notes; 
+
+await appDbContext.SaveChangesAsync(); 
+return Results.Ok(interaction);
+
+
+});
+
 app.Run();
 
 
