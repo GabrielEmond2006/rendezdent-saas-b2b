@@ -332,11 +332,20 @@ if (interaction==null)
 
 
 }
+if (modifiedInteraction.StartTime > modifiedInteraction.EndTime)
+{
+return Results.BadRequest(); 
+
+
+}
+
 interaction.Type=modifiedInteraction.Type; 
 interaction.StartTime=modifiedInteraction.StartTime; 
 interaction.EndTime=modifiedInteraction.EndTime; 
 interaction.Status=modifiedInteraction.Status; 
-interaction.Notes=modifiedInteraction.Notes; 
+interaction.Notes=modifiedInteraction.Notes;
+
+
 
 await appDbContext.SaveChangesAsync(); 
 return Results.Ok(interaction);
