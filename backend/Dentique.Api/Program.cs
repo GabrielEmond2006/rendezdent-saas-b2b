@@ -135,6 +135,25 @@ return importedCount;
 
 });
 
+app.MapPut("/rendezdentclient/{clientId:int}", async (AppDbContext appDbContext, int clientId, Client modifiedClient) =>
+{
+Client? client = await appDbContext.ClientTable.FindAsync(clientId);
+if (client==null)
+{
+ return Results.NotFound();        
+
+
+}
+client.Name=modifiedClient.Name; 
+client.Email=modifiedClient.Email; 
+client.Phone=modifiedClient.Phone; 
+client.CompanyName=modifiedClient.CompanyName; 
+client.Status=modifiedClient.Status; 
+
+await appDbContext.SaveChangesAsync(); 
+return Results.Ok(client);
+
+});
                                 
                                 //interactions endpoints
 
