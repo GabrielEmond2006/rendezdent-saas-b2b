@@ -63,8 +63,7 @@ Content-Type: application/json
 
 ### get interaction
 
-GET {{ClientPulse.Api_HostAddress}}/rendezdentinteraction
-Accept: application/json
+GET {{ClientPulse.Api_HostAddress}}/rendezdentinteraction?periodStart=2027-01-03T00:00:00Z&periodEnd=2027-01-10T00:00:00Z
 
 ### delete interaction
 

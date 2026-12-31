@@ -165,9 +165,9 @@ return interaction;
 
 }); 
 
-app.MapGet("/rendezdentinteraction", (AppDbContext appDbContext) =>
+app.MapGet("/rendezdentinteraction", (AppDbContext appDbContext, DateTime periodStart, DateTime periodEnd) =>
 {   
-return appDbContext.InteractionTable.ToListAsync(); 
+return appDbContext.InteractionTable.Where(i => (i.StartTime < periodEnd) && (i.EndTime > periodStart)).OrderBy(i => i.StartTime).ToListAsync(); 
 
 });
 
