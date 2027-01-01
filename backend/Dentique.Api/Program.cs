@@ -157,11 +157,18 @@ return Results.Ok(client);
                                 
                                 //interactions endpoints
 
-app.MapPost("/rendezdentinteraction", (Interaction interaction, AppDbContext appDbContext) =>
+app.MapPost("/rendezdentinteraction",  async (Interaction interaction, AppDbContext appDbContext) =>
 {
-appDbContext.InteractionTable.Add(interaction);
-appDbContext.SaveChanges();
-return interaction; 
+bool alreadyExistsAppointmentObstacle = await appDbContext.InteractionTable.AnyAsync(i => (i.ClientId==interaction.ClientId) && (i.StartTime < interaction.EndTime) && (i.EndTime > interaction.StartTime));
+if (alreadyExistsAppointmentObstacle)
+{
+return Results.BadRequest(); 
+
+
+}
+
+await appDbContext.SaveChangesAsync();
+return Results.Ok(interaction); 
 
 }); 
 
@@ -311,6 +318,13 @@ if (StartResponse==false || EndResponse==false)
 continue;             
 
 } 
+bool alreadyExistsAppointmentObstacle = await appDbContext.InteractionTable.AnyAsync(i => (i.ClientId==client.Id) && (i.StartTime < endTimeUniversal) && (i.EndTime > startTimeUniversal));
+if (alreadyExistsAppointmentObstacle)
+{
+continue;             
+
+}
+
 var interaction = new Interaction{ClientId=client.Id, Type=type, Notes=notes, StartTime=startTimeUniversal, EndTime=endTimeUniversal};
 
 appDbContext.InteractionTable.Add(interaction);

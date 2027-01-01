@@ -17,7 +17,7 @@ Content-Type: application/json
 
 
 ### delete client
-DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/99
+DELETE {{ClientPulse.Api_HostAddress}}/rendezdentclient/0
 Accept: application/json
 
 ### import clients
@@ -56,8 +56,8 @@ Content-Type: application/json
 "ClientId": 18,
 "Type": "Nettoyage",
 "Notes": "lol",
-"EndTime": "2026-12-29T15:00:00Z",
-"StartTime": "2026-12-29T14:00:00Z"
+"EndTime": "2026-12-28T15:30:00Z",
+"StartTime": "2026-12-28T14:30:00Z"
 
 }
 
@@ -67,7 +67,7 @@ GET {{ClientPulse.Api_HostAddress}}/rendezdentinteraction?periodStart=2026-12-28
 
 ### delete interaction
 
-DELETE {{ClientPulse.Api_HostAddress}}/rendezdentinteraction/7
+DELETE {{ClientPulse.Api_HostAddress}}/rendezdentinteraction/0
 Accept: application/json
 
 ### import interactions 
@@ -78,9 +78,8 @@ Content-Type: multipart/form-data; boundary=----RendezDentBoundary
 ------RendezDentBoundary
 Content-Disposition: form-data; name="file"; filename="interactions.csv"
 
-Courriel	Téléphone	Début	Fin	Type	Notes
-diane.simard@example.com		2027-01-12T14:00:00Z	2027-01-12T15:00:00Z	Cleaning	Nettoyage Diane fichier tabule
-	418-555-0302	2027-01-13T09:00:00Z	2027-01-13T09:30:00Z	Checkup	Examen Marc fichier tabule
+Courriel;Téléphone;Début;Fin;Type;Notes
+test@test.com;;2026-12-28T14:30:00Z;2026-12-28T15:30:00Z;Appointment;Test chevauchement import
 
 
 ------RendezDentBoundary--
