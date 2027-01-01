@@ -338,6 +338,18 @@ return Results.BadRequest();
 
 
 }
+bool alreadyExistsAppointmentObstacle =  await appDbContext.InteractionTable.AnyAsync(i => (i.ClientId==interaction.ClientId) && (i.Id!=interactionId) && (i.StartTime < modifiedInteraction.EndTime) && (i.EndTime > modifiedInteraction.StartTime));
+if (alreadyExistsAppointmentObstacle)
+{
+return Results.BadRequest(); 
+
+
+}
+    
+    
+     
+
+
 
 interaction.Type=modifiedInteraction.Type; 
 interaction.StartTime=modifiedInteraction.StartTime; 

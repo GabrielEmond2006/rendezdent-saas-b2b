@@ -63,7 +63,7 @@ Content-Type: application/json
 
 ### get interaction
 
-GET {{ClientPulse.Api_HostAddress}}/rendezdentinteraction?periodStart=2027-01-03T00:00:00Z&periodEnd=2027-01-10T00:00:00Z
+GET {{ClientPulse.Api_HostAddress}}/rendezdentinteraction?periodStart=2026-12-28T00:00:00Z&periodEnd=2027-01-10T00:00:00Z
 
 ### delete interaction
 
@@ -91,8 +91,9 @@ PUT {{ClientPulse.Api_HostAddress}}/rendezdentinteraction/5
 Content-Type: application/json
 
 {
+"clientId": 18,
 "type": "Appointment",
-"startTime": "2029-01-05T14:00:00Z",
+"startTime": "2027-01-05T14:00:00Z",
 "endTime": "2027-01-05T15:00:00Z",
 "status": "Completed",
 "notes": "Test PUT rendez-vous"
